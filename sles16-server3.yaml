@@ -1,8 +1,8 @@
 {
   "product": {
     "id": "SLES",
-    "registrationCode": "36A104B209F5EDC3",
-    "registrationEmail": "ukleidon@cisco.com"
+    "registrationCode": "REG CODE",
+    "registrationEmail": "EMAIL"
   },
   "hostname": {
     "static": "sles16-03"
@@ -14,14 +14,14 @@
   },
   "root": {
     "hashedPassword": true,
-    "password": "$6$i/REi5fWaSjGrsnV$mhhLzI1W.jkaIukN/NoyR3A.3P0zZWgD/H5/ULsx9OBLCFwTeJWGI.x32yFEebB4vVpeXOkItJ40t62VEvRt9.",
-    "sshPublicKey": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICeiOxK1JvRROEzS4rmgYWnh1tC2jtqrQNnpsGnSt7te admin@uk-linux"
+    "password": "PASSWORD",
+    "sshPublicKey": "ssh KEY"
   },
   "user": {
     "fullName": "avatar",
     "userName": "avatar",
     "hashedPassword": true,
-    "password": "$6$avataradmin2026$f2YIiPobLD7F1IHXfnqseLU6rzyTHLYflEuD.OZEwwJ3WJD0JU/9xlhP5OgnACCKWG2rZ52idZDLoRk1xCTXD."
+    "password": "PASSWORD"
   },
   "network": {
     "connections": [
