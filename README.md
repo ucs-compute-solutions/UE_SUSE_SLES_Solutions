@@ -117,6 +117,21 @@ This script reports differences for supported policies and prompts before provis
 
 Cleanup supports `server-profiles`, `unified-edge`, or `both`. It can unassign and delete resources. Run only after confirming the organization and cleanup scope in the vars file; do not treat cleanup as a validation command.
 
+## Optional OS install components
+
+Each `sles16-server*.yaml` embeds a `provisioning.env` file and scripts that read its `INSTALL_*` switches. Use `true` or `false` for these switches; the NVIDIA script also accepts `force`. A switch set to `true` enables that component’s host-preparation path; `false` skips that component. `INSTALL_NVIDIA=force` also runs its setup path. Review the component-specific settings and network effects below before changing a switch.
+
+| Switch | When `true` | Current value in all five files |
+| --- | --- | --- |
+| `INSTALL_RKE2` | Runs the RKE2 host-preparation/install path. `RKE2_TYPE` selects `server` or `agent`; agent mode requires both `RKE2_SERVER_URL` and `RKE2_TOKEN`. `START_RKE2_NOW` controls whether the service is started immediately. | `false` |
+| `INSTALL_NVIDIA` | Adds the configured NVIDIA/CUDA repositories and installs NVIDIA driver packages; GPU support and repository access are required. CUDA toolkit installation is separately controlled by `INSTALL_CUDA_TOOLKIT`, which is currently `false`. | `true` |
+| `INSTALL_KVM` | Installs and configures KVM/libvirt, including its services, default storage pool, and virtual network. Its first-boot finalizer also applies `KVM_ENABLE_COCKPIT` and `KVM_OPEN_COCKPIT_FIREWALL`. | `true` |
+| `INSTALL_PODMAN` | Installs and configures Podman, including configured rootless access and system/user sockets. Its first-boot finalizer applies `PODMAN_ENABLE_COCKPIT` and `PODMAN_OPEN_COCKPIT_FIREWALL`. | `true` |
+
+In the current files, the KVM and Podman Cockpit switches and their firewall switches are `true`. Their enabled setup scripts start `cockpit.socket` and add the Cockpit service or TCP port 9090 to the default firewalld zone when firewalld is active. Review the server’s management-network reachability and firewall policy before using this setting. The RKE2 install path stops and disables `firewalld`; enabling RKE2 therefore changes host firewall behavior and should be planned with the required cluster networking.
+
+The embedded scripts are part of the OS configuration file; there is no separate per-node install script to run for these four switches. They are applied as part of OS installation and, for KVM and Podman, through first-boot finalizers. These switches control software and host setup inside SLES; they are separate from the Intersight profile deployment and OS-install workflow controls described above.
+
 ## Configuration notes
 
 - `SERVER_PROFILE_COUNT` controls the number of profile names and per-node YAML files expected by the OS workflow.
